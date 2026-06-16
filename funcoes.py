@@ -13,6 +13,7 @@ def carregar_resultados():
     try:
         return pd.read_csv(
             ARQUIVO_RESULTADOS,
+            sep=";",
             dtype=str,
             on_bad_lines="skip"
         )
@@ -79,11 +80,13 @@ def salvar_resultado(nome, matricula, prova_id, prova_info, nota, respostas, ini
             mode="a",
             header=False,
             index=False,
+            sep=";",
             encoding="utf-8-sig"
         )
     else:
         df_novo.to_csv(
             ARQUIVO_RESULTADOS,
             index=False,
+            sep=";",
             encoding="utf-8-sig"
         )

@@ -1,7 +1,7 @@
 import random
 from datetime import datetime
-
 import streamlit as st
+from professor import painel_professor
 
 from config import (
     INSTITUICAO,
@@ -334,10 +334,21 @@ def finalizar_prova(prova_id, prova_info):
     st.stop()
 
 
-# Execução principal
+# ===========================================================
+# EXECUÇÃO PRINCIPAL
+# ===========================================================
+
 iniciar_estado()
+
+# Painel administrativo
+if st.query_params.get("admin") == "1":
+    painel_professor()
+    st.stop()
+
+# Tela de encerramento
 tela_encerrada()
 
+# Aplicação do aluno
 if st.session_state.prova_iniciada:
     tela_prova()
 else:
